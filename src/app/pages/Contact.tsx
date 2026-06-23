@@ -1,0 +1,312 @@
+import { useState } from "react";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Textarea } from "../components/ui/textarea";
+import { Label } from "../components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
+import { Mail, Phone, MapPin, Clock, CheckCircle2 } from "lucide-react";
+
+export function Contact() {
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    service: "",
+    message: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real application, this would send the form data to a backend
+    console.log("Form submitted:", formData);
+    setSubmitted(true);
+  };
+
+  const handleChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const contactInfo = [
+    {
+      icon: Mail,
+      title: "Email",
+      details: "info@zentrytechnologies.com",
+      link: "mailto:info@zentrytechnologies.com"
+    },
+    {
+      icon: Phone,
+      title: "Phone",
+      details: "+1 (555) 123-4567",
+      link: "tel:+15551234567"
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      details: "San Francisco, CA",
+      link: null
+    },
+    {
+      icon: Clock,
+      title: "Business Hours",
+      details: "Mon-Fri: 9AM - 6PM PST",
+      link: null
+    }
+  ];
+
+  if (submitted) {
+    return (
+      <div className="flex flex-col min-h-[80vh] items-center justify-center py-20">
+        <div className="max-w-md mx-auto px-4 text-center">
+          <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle2 className="w-10 h-10 text-green-600 dark:text-green-500" />
+          </div>
+          <h2 className="text-3xl mb-4">Thank You!</h2>
+          <p className="text-lg text-muted-foreground mb-8">
+            We've received your message and will get back to you within 24 hours.
+          </p>
+          <Button onClick={() => setSubmitted(false)}>Send Another Message</Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col">
+      {/* Hero Section */}
+      <section className="py-20 lg:py-32 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-blue-950/20 dark:via-background dark:to-cyan-950/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="text-4xl lg:text-6xl mb-6">
+              Get in{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+                Touch
+              </span>
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              Ready to transform your business with AI automation? Let's discuss your project and 
+              how we can help you achieve your goals.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Contact Form */}
+            <div>
+              <h2 className="text-3xl mb-6">Send us a Message</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Request a Consultation</CardTitle>
+                  <CardDescription>
+                    Fill out the form below and we'll get back to you within 24 hours.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">Full Name *</Label>
+                        <Input
+                          id="name"
+                          required
+                          value={formData.name}
+                          onChange={(e) => handleChange("name", e.target.value)}
+                          placeholder="John Doe"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email Address *</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => handleChange("email", e.target.value)}
+                          placeholder="john@company.com"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="company">Company Name</Label>
+                        <Input
+                          id="company"
+                          value={formData.company}
+                          onChange={(e) => handleChange("company", e.target.value)}
+                          placeholder="Your Company"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Phone Number</Label>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => handleChange("phone", e.target.value)}
+                          placeholder="+1 (555) 123-4567"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="service">Service Interest</Label>
+                      <Select
+                        value={formData.service}
+                        onValueChange={(value) => handleChange("service", value)}
+                      >
+                        <SelectTrigger id="service">
+                          <SelectValue placeholder="Select a service" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="chatbot">AI Chatbot Development</SelectItem>
+                          <SelectItem value="automation">Process Automation</SelectItem>
+                          <SelectItem value="analytics">Data Analytics & Insights</SelectItem>
+                          <SelectItem value="document">Document Processing</SelectItem>
+                          <SelectItem value="communication">Customer Communication</SelectItem>
+                          <SelectItem value="content">Content Generation</SelectItem>
+                          <SelectItem value="other">Other / Not Sure</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="message">Message *</Label>
+                      <Textarea
+                        id="message"
+                        required
+                        value={formData.message}
+                        onChange={(e) => handleChange("message", e.target.value)}
+                        placeholder="Tell us about your project and automation needs..."
+                        rows={6}
+                      />
+                    </div>
+
+                    <Button type="submit" size="lg" className="w-full">
+                      Send Message
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Contact Information */}
+            <div>
+              <h2 className="text-3xl mb-6">Contact Information</h2>
+              <div className="space-y-6 mb-8">
+                {contactInfo.map((info, index) => {
+                  const Icon = info.icon;
+                  const content = (
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold mb-1">{info.title}</h3>
+                        <p className="text-muted-foreground">{info.details}</p>
+                      </div>
+                    </div>
+                  );
+
+                  return info.link ? (
+                    <a
+                      key={index}
+                      href={info.link}
+                      className="block p-4 rounded-lg border hover:border-primary/50 transition-colors"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={index} className="p-4 rounded-lg border">
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <Card className="bg-gradient-to-br from-blue-600 to-cyan-500 text-white border-0">
+                <CardHeader>
+                  <CardTitle className="text-white">Why Choose Us?</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-blue-50">
+                      Free initial consultation to understand your needs
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-blue-50">
+                      Custom solutions tailored to your business
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-blue-50">
+                      Ongoing support and optimization
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-blue-50">
+                      Proven track record with 50+ satisfied clients
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-muted/50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl text-center mb-12">Frequently Asked Questions</h2>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">How long does a typical project take?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Project timelines vary based on complexity, but most automation projects are 
+                  completed within 4-8 weeks from initial consultation to deployment.
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">What is the cost of your services?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  We offer flexible pricing based on project scope and requirements. Contact us 
+                  for a free consultation and custom quote tailored to your needs.
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Do you provide ongoing support?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Yes! We offer various support packages including monitoring, maintenance, and 
+                  optimization to ensure your automation continues to deliver value.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
