@@ -56,32 +56,32 @@ export function Footer() {
             <h3 className="font-semibold mb-4">Connect</h3>
             <div className="flex space-x-4">
               <a
-                href="mailto:info@zentrytechnologies.com"
+                href="mailto:sammullaney@zentrytechnologies.com"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 aria-label="Email"
               >
                 <Mail className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://www.linkedin.com/company/zentry-technologies-llc"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
             </div>
+            <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
+              <li>Email: sammullaney@zentrytechnologies.com</li>
+              <li>Phone: 860-934-3322</li>
+              <li>Address: 254 Chapman Rd. STE 208 #23990</li>
+            </ul>
           </div>
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Zentry Technologies. All rights reserved.</p>
+          <p>&copy; 2025 Zentry Technologies. All rights reserved.</p>
         </div>
       </div>
     </footer>

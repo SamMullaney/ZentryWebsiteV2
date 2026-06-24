@@ -48,17 +48,17 @@ export function About() {
 
   const team = [
     {
-      name: "Alex Chen",
+      name: "Sam Mullaney",
       role: "Founder & CEO",
-      description: "15+ years in AI and machine learning, previously led engineering at major tech companies."
+      description: "Software Engineer with a passion for building tools that help business automate tasks."
     },
     {
-      name: "Sarah Martinez",
-      role: "Chief Technology Officer",
-      description: "AI researcher and developer with expertise in NLP and automation systems."
+      name: "James Wang",
+      role: "Data & Analytics Manager",
+      description: "Expertise in data analytics and driven to connect business analytics to real AI solutions."
     },
     {
-      name: "Michael Johnson",
+      name: "Max Ponce",
       role: "Head of Client Success",
       description: "Dedicated to ensuring every client achieves their automation goals."
     }

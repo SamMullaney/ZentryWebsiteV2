@@ -192,16 +192,16 @@ export function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">80%</div>
-              <div className="text-blue-100">Time Saved on Manual Tasks</div>
+              <div className="text-4xl lg:text-5xl font-bold mb-2">Up to 80%</div>
+              <div className="text-blue-100">Reduction in time spent on repetitive administrative tasks</div>
             </div>
             <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">50+</div>
-              <div className="text-blue-100">Businesses Transformed</div>
+              <div className="text-4xl lg:text-5xl font-bold mb-2">24/7</div>
+              <div className="text-blue-100">AI-powered customer engagement</div>
             </div>
             <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">99.99%</div>
-              <div className="text-blue-100">System Uptime</div>
+              <div className="text-4xl lg:text-5xl font-bold mb-2">100%</div>
+              <div className="text-blue-100">Custom-built for your business</div>
             </div>
           </div>
         </div>
