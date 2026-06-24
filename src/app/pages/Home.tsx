@@ -135,7 +135,7 @@ export function Home() {
               const Icon = feature.icon;
               return (
                 <Card key={index} className="border-2 hover:border-primary/50 transition-all">
-                  <CardHeader>
+                  <CardHeader className="pb-6">
                     <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                       <Icon className="w-6 h-6 text-primary" />
                     </div>
@@ -200,7 +200,7 @@ export function Home() {
               <div className="text-blue-100">Businesses Transformed</div>
             </div>
             <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">99.9%</div>
+              <div className="text-4xl lg:text-5xl font-bold mb-2">99.99%</div>
               <div className="text-blue-100">System Uptime</div>
             </div>
           </div>
