@@ -1,0 +1,60 @@
+import { Resend } from 'resend';
+
+declare const process: { env: Record<string, string | undefined> };
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default async function handler(req: any, res: any) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const { name, email, company, phone, service, message, _honeypot } = req.body ?? {};
+
+  // Bots fill hidden fields; silently discard without revealing the check
+  if (_honeypot) {
+    return res.status(200).json({ success: true });
+  }
+
+  if (!name || typeof name !== 'string' || !name.trim()) {
+    return res.status(400).json({ error: 'Name is required.' });
+  }
+  if (!email || !EMAIL_REGEX.test(email)) {
+    return res.status(400).json({ error: 'A valid email address is required.' });
+  }
+  if (!message || typeof message !== 'string' || !message.trim()) {
+    return res.status(400).json({ error: 'Message is required.' });
+  }
+
+  const rows = [
+    ['Name', name.trim()],
+    ['Email', email],
+    company && ['Company', company],
+    phone && ['Phone', phone],
+    service && ['Service interest', service],
+  ]
+    .filter(Boolean)
+    .map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;">${label}</td><td>${value}</td></tr>`)
+    .join('');
+
+  try {
+    await resend.emails.send({
+      from: 'Zentry Website <no-reply@zentrytechnologies.com>',
+      to: 'sammullaney@zentrytechnologies.com',
+      replyTo: email,
+      subject: `New inquiry from ${name.trim()}${service ? ` — ${service}` : ''}`,
+      html: `
+        <h2 style="margin-bottom:16px;">New contact form submission</h2>
+        <table style="border-collapse:collapse;margin-bottom:24px;">${rows}</table>
+        <h3 style="margin-bottom:8px;">Message</h3>
+        <p style="white-space:pre-wrap;">${message.trim()}</p>
+      `,
+    });
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    console.error('Resend error:', err);
+    return res.status(500).json({ error: 'Failed to send email. Please try again.' });
+  }
+}

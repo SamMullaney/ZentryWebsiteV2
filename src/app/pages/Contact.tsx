@@ -9,20 +9,40 @@ import { Mail, Phone, MapPin, Clock, CheckCircle2 } from "lucide-react";
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
     phone: "",
     service: "",
-    message: ""
+    message: "",
+    _honeypot: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
-    // In a real application, this would send the form data to a backend
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setSubmitError(data.error ?? 'Something went wrong. Please try again.');
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setSubmitError('Network error. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (field: string, value: string) => {
@@ -188,8 +208,23 @@ export function Contact() {
                       />
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full">
-                      Send Message
+                    {/* Honeypot — hidden from users, catches bots that fill every field */}
+                    <input
+                      type="text"
+                      name="_honeypot"
+                      className="hidden"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData._honeypot}
+                      onChange={(e) => handleChange("_honeypot", e.target.value)}
+                    />
+
+                    {submitError && (
+                      <p className="text-sm text-destructive">{submitError}</p>
+                    )}
+
+                    <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                      {isSubmitting ? 'Sending...' : 'Send Message'}
                     </Button>
                   </form>
                 </CardContent>
