@@ -50,17 +50,20 @@ export function About() {
     {
       name: "Sam Mullaney",
       role: "Founder & CEO",
-      description: "Software Engineer with a passion for building tools that help business automate tasks."
+      description: "Software Engineer with a passion for building tools that help business automate tasks.",
+      image: "/images/SamMullaneyHeadshot.png"
     },
     {
       name: "James Wang",
       role: "Data & Analytics Manager",
-      description: "Expertise in data analytics and driven to connect business analytics to real AI solutions."
+      description: "Expertise in data analytics and driven to connect business analytics to real AI solutions.",
+      image: "/images/JamesWangHeadshot.JPEG"
     },
     {
       name: "Max Ponce",
       role: "Head of Client Success",
-      description: "Dedicated to ensuring every client achieves their automation goals."
+      description: "Dedicated to ensuring every client achieves their automation goals.",
+      image: "/images/MaxPonceHeadshot.PNG"
     }
   ];
 
@@ -125,7 +128,7 @@ export function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="border-2">
-              <CardHeader>
+              <CardHeader className="pb-6">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mb-4">
                   <Target className="w-6 h-6 text-white" />
                 </div>
@@ -137,7 +140,7 @@ export function About() {
               </CardHeader>
             </Card>
             <Card className="border-2">
-              <CardHeader>
+              <CardHeader className="pb-6">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mb-4">
                   <Eye className="w-6 h-6 text-white" />
                 </div>
@@ -152,16 +155,17 @@ export function About() {
         </div>
       </section>
 
+
       {/* Values */}
-      <section className="py-20">
+      <section className="py-20 bg-gradient-to-br from-blue-8 00 via-blue-500 to-cyan-500 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Our Values</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-white max-w-2xl mx-auto">
               The principles that guide everything we do.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-4 gap-8">
             {values.map((value, index) => {
               const Icon = value.icon;
               return (
@@ -170,25 +174,7 @@ export function About() {
                     <Icon className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="font-semibold mb-2">{value.title}</h3>
-                  <p className="text-sm text-muted-foreground">{value.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 to-cyan-500 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="text-center">
-                  <Icon className="w-8 h-8 mx-auto mb-4 opacity-90" />
-                  <div className="text-4xl font-bold mb-2">{stat.value}</div>
-                  <div className="text-blue-100">{stat.label}</div>
+                  <p className="text-sm text-black">{value.description}</p>
                 </div>
               );
             })}
@@ -209,10 +195,12 @@ export function About() {
             {team.map((member, index) => (
               <Card key={index}>
                 <CardHeader>
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white text-2xl font-bold">
-                      {member.name.split(' ').map(n => n[0]).join('')}
-                    </span>
+                  <div className="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <CardTitle className="text-center">{member.name}</CardTitle>
                   <CardDescription className="text-center font-semibold text-primary">

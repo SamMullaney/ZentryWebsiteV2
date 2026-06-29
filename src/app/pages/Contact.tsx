@@ -33,19 +33,19 @@ export function Contact() {
     {
       icon: Mail,
       title: "Email",
-      details: "info@zentrytechnologies.com",
-      link: "mailto:info@zentrytechnologies.com"
+      details: "sammullaney@zentrytechnologies.com",
+      link: "mailto:sammullaney@zentrytechnologies.com"
     },
     {
       icon: Phone,
       title: "Phone",
-      details: "+1 (555) 123-4567",
-      link: "tel:+15551234567"
+      details: "+1 (860) 934-3322",
+      link: "tel:+18609343322"
     },
     {
       icon: MapPin,
       title: "Location",
-      details: "San Francisco, CA",
+      details: "Newark, DE",
       link: null
     },
     {
