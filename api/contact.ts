@@ -41,7 +41,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     await resend.emails.send({
-      from: 'Zentry Website <no-reply@zentrytechnologies.com>',
+      from: 'Zentry Website <no-reply@contact.zentrytechnologies.com>',
       to: 'sammullaney@zentrytechnologies.com',
       replyTo: email,
       subject: `New inquiry from ${name.trim()}${service ? ` — ${service}` : ''}`,
