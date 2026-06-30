@@ -32,14 +32,14 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      const data = await res.json();
       if (!res.ok) {
-        setSubmitError(data.error ?? 'Something went wrong. Please try again.');
+        const data = await res.json().catch(() => ({}));
+        setSubmitError(data.error ?? `Server error (${res.status}). Please try again.`);
       } else {
         setSubmitted(true);
       }
     } catch {
-      setSubmitError('Network error. Please check your connection and try again.');
+      setSubmitError('Could not reach the server. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
     }
