@@ -39,22 +39,23 @@ export default async function handler(req: any, res: any) {
     .map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;">${label}</td><td>${value}</td></tr>`)
     .join('');
 
-  try {
-    await resend.emails.send({
-      from: 'Zentry Website <no-reply@contact.zentrytechnologies.com>',
-      to: 'sammullaney@zentrytechnologies.com',
-      replyTo: email,
-      subject: `New inquiry from ${name.trim()}${service ? ` — ${service}` : ''}`,
-      html: `
-        <h2 style="margin-bottom:16px;">New contact form submission</h2>
-        <table style="border-collapse:collapse;margin-bottom:24px;">${rows}</table>
-        <h3 style="margin-bottom:8px;">Message</h3>
-        <p style="white-space:pre-wrap;">${message.trim()}</p>
-      `,
-    });
-    return res.status(200).json({ success: true });
-  } catch (err) {
-    console.error('Resend error:', err);
+  const { error: resendError } = await resend.emails.send({
+    from: 'Zentry Website <no-reply@contact.zentrytechnologies.com>',
+    to: 'sammullaney@zentrytechnologies.com',
+    replyTo: email,
+    subject: `New inquiry from ${name.trim()}${service ? ` — ${service}` : ''}`,
+    html: `
+      <h2 style="margin-bottom:16px;">New contact form submission</h2>
+      <table style="border-collapse:collapse;margin-bottom:24px;">${rows}</table>
+      <h3 style="margin-bottom:8px;">Message</h3>
+      <p style="white-space:pre-wrap;">${message.trim()}</p>
+    `,
+  });
+
+  if (resendError) {
+    console.error('Resend error:', resendError);
     return res.status(500).json({ error: 'Failed to send email. Please try again.' });
   }
+
+  return res.status(200).json({ success: true });
 }
