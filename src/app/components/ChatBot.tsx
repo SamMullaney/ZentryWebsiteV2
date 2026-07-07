@@ -34,8 +34,11 @@ export function ChatBot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: nextMessages }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      // A non-JSON body means the server crashed before it could
+      // respond properly (e.g. a misconfigured API key) - treat that
+      // as a normal error instead of leaking the raw parse failure.
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) throw new Error(data?.error || "Something went wrong.");
       setMessages((prev) => [...prev, { role: "assistant", content: data.message }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");

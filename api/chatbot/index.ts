@@ -1,16 +1,25 @@
 import OpenAI from "openai";
 import { zentryContext } from "./context";
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
   }
 
+  // Constructing the client throws if the key is missing. Doing that
+  // here (inside the handler's try/catch) instead of at module scope
+  // means a misconfigured key returns a clean JSON error instead of
+  // crashing the whole function before it can respond.
+  if (!process.env.OPENAI_API_KEY) {
+    console.error("OPENAI_API_KEY is not set.");
+    return Response.json(
+      { error: "Chat is not configured on the server." },
+      { status: 500 }
+    );
+  }
+
   try {
+    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
     const body = await req.json();
     const { messages } = body;
 
