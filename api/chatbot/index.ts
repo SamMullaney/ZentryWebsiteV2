@@ -1,5 +1,7 @@
 import OpenAI from "openai";
-import { zentryContext } from "./context";
+// Native Node ESM (package.json has "type": "module") requires the
+// .js extension on relative imports even though the source is .ts.
+import { zentryContext } from "./context.js";
 
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
