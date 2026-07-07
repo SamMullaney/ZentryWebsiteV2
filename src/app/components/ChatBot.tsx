@@ -38,9 +38,15 @@ export function ChatBot() {
       // respond properly (e.g. a misconfigured API key) - treat that
       // as a normal error instead of leaking the raw parse failure.
       const data = await res.json().catch(() => null);
-      if (!res.ok || !data) throw new Error(data?.error || "Something went wrong.");
+      if (!res.ok || !data) {
+        // Full detail goes to the browser console (F12 -> Console) so
+        // it's inspectable even though the chat bubble stays short.
+        console.error("Chatbot request failed:", { status: res.status, body: data });
+        throw new Error(data?.error || `Request failed (HTTP ${res.status}).`);
+      }
       setMessages((prev) => [...prev, { role: "assistant", content: data.message }]);
     } catch (err) {
+      console.error("Chatbot send error:", err);
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setIsSending(false);

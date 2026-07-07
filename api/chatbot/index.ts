@@ -63,10 +63,25 @@ Rules:
       message: response.output_text,
     });
   } catch (error) {
-    console.error("Chat API error:", error);
+    // OpenAI SDK errors carry a status/code that pin down the real
+    // cause (bad key, no quota, rate limit, etc). Surface that instead
+    // of a generic message so it shows up in the Network tab.
+    if (error instanceof OpenAI.APIError) {
+      console.error("OpenAI API error:", error.status, error.code, error.message);
+      return Response.json(
+        { error: `OpenAI error (${error.status ?? "?"} ${error.code ?? ""}): ${error.message}` },
+        { status: 502 }
+      );
+    }
 
+    console.error("Chat API error:", error);
     return Response.json(
-      { error: "Something went wrong with the chat request." },
+      {
+        error:
+          error instanceof Error
+            ? `Server error: ${error.message}`
+            : "Unknown server error.",
+      },
       { status: 500 }
     );
   }
