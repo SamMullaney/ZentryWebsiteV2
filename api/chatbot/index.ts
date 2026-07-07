@@ -3,13 +3,10 @@ import OpenAI from "openai";
 // .js extension on relative imports even though the source is .ts.
 import { zentryContext } from "./context.js";
 
-// Extends the function's execution budget past Vercel's plan default
-// (10s Hobby / 15s Pro) so a slow-but-real OpenAI reply has room to
-// finish. Must stay comfortably above the OpenAI client timeout below,
-// so OUR timeout fires first and returns a real JSON error instead of
-// Vercel's platform killing the function first (a bare, undiagnosable
-// 504 with no body).
-export const config = { maxDuration: 30 };
+// Execution budget is extended past Vercel's plan default (10s Hobby /
+// 15s Pro) via vercel.json's "functions" config, not an in-file export
+// - that's a Next.js-only convention and is silently ignored on the
+// plain @vercel/node builder this project uses.
 
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
