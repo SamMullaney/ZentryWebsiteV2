@@ -3,6 +3,14 @@ import OpenAI from "openai";
 // .js extension on relative imports even though the source is .ts.
 import { zentryContext } from "./context.js";
 
+// Extends the function's execution budget past Vercel's plan default
+// (10s Hobby / 15s Pro) so a slow-but-real OpenAI reply has room to
+// finish. Must stay comfortably above the OpenAI client timeout below,
+// so OUR timeout fires first and returns a real JSON error instead of
+// Vercel's platform killing the function first (a bare, undiagnosable
+// 504 with no body).
+export const config = { maxDuration: 30 };
+
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
@@ -21,7 +29,16 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   try {
-    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    // Without an explicit timeout, the SDK defaults to a 10-minute
+    // wait (plus retries) if OpenAI stalls - that's what was hanging
+    // until Vercel's own timeout killed the function with a bare 504.
+    // 20s here, comfortably under the 30s maxDuration above, means a
+    // real stall now surfaces as a clean JSON error instead.
+    const client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+      timeout: 20 * 1000,
+      maxRetries: 1,
+    });
     const body = await req.json();
     const { messages } = body;
 
