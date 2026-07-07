@@ -4,15 +4,15 @@ import OpenAI from "openai";
 import { zentryContext } from "./context.js";
 
 // Execution budget is extended past Vercel's plan default (10s Hobby /
-// 15s Pro) via vercel.json's "functions" config, not an in-file export
-// - that's a Next.js-only convention and is silently ignored on the
-// plain @vercel/node builder this project uses.
+// 15s Pro) via vercel.json's "functions" config.
 
-export default async function handler(req: Request): Promise<Response> {
-  if (req.method !== "POST") {
-    return Response.json({ error: "Method not allowed" }, { status: 405 });
-  }
-
+// A named HTTP-method export (not `export default`) is what tells
+// Vercel's runtime to use the Web-standard Request/Response signature.
+// `export default` is read as the legacy (req, res) callback style,
+// where `req` has no `.json()` and returning a Response is ignored -
+// that mismatch was the actual cause of the 504s: nothing was ever
+// written back to the client, so it hung until the platform timeout.
+export async function POST(req: Request): Promise<Response> {
   // Constructing the client throws if the key is missing. Doing that
   // here (inside the handler's try/catch) instead of at module scope
   // means a misconfigured key returns a clean JSON error instead of
