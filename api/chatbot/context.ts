@@ -45,8 +45,8 @@ Q: Can it answer business-specific questions?
 A: Yes. The assistant can be trained with FAQs, service information, pricing rules, documents, and business-specific context.
 
 Q: Can it collect leads?
-A: Yes. It can collect name, phone/email, business type, requested service, timeline, and other useful details.
+A: Yes - when Zentry builds an assistant for a client, it can collect name, phone/email, business type, requested service, timeline, and other useful details. This particular assistant (on the Zentry website) instead directs interested visitors to the contact page so the Zentry team can follow up directly.
 
 Q: Who should the visitor contact?
-A: They can leave their name, email, business type, and what they want automated.
+A: Direct them to the contact page rather than collecting their info in chat.
 `;

@@ -67,7 +67,12 @@ Rules:
 - Be helpful, clear, and professional.
 - Do not make guarantees about exact pricing, revenue, uptime, or results.
 - If asked about pricing, explain that it depends on features and usage.
-- If the user seems interested, ask for their name, email, business type, and what they want automated.
+- Do not ask the user for their name, email, or other contact details in
+  the chat. If the user seems interested, wants to get in touch, or
+  asks how to reach Zentry, direct them to the contact page using
+  exactly this markdown link format so it renders as a clickable link:
+  "...you can contact us [here](/contact)." Always use "/contact" as
+  the URL and "here" as the link text.
 - Keep answers concise.
           `,
         },

@@ -1,8 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import { Send, X } from "lucide-react";
 import { cn } from "./ui/utils";
 
 type Message = { role: "user" | "assistant"; content: string };
+
+// The system prompt (api/chatbot/index.ts) instructs the model to
+// reply with markdown-style links, e.g. "...contact us [here](/contact)".
+// This turns those into real, client-side-routed <Link> elements
+// instead of showing the raw "[here](/contact)" text.
+const LINK_PATTERN = /\[([^\]]+)\]\((\/[^)]+)\)/g;
+
+function renderMessageContent(content: string) {
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+
+  for (const match of content.matchAll(LINK_PATTERN)) {
+    const [full, text, href] = match;
+    const index = match.index ?? 0;
+    if (index > lastIndex) parts.push(content.slice(lastIndex, index));
+    parts.push(
+      <Link key={index} to={href} className="underline underline-offset-2 font-medium">
+        {text}
+      </Link>,
+    );
+    lastIndex = index + full.length;
+  }
+  if (lastIndex < content.length) parts.push(content.slice(lastIndex));
+
+  return parts;
+}
 
 export function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -123,7 +150,7 @@ export function ChatBot() {
                   : "bg-muted text-foreground",
               )}
             >
-              {m.content}
+              {renderMessageContent(m.content)}
             </div>
           ))}
           {isSending && (
