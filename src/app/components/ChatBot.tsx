@@ -167,6 +167,7 @@ export function ChatBot() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            maxLength={1000}
             placeholder="Type a message..."
             disabled={isSending}
             tabIndex={isOpen ? 0 : -1}
