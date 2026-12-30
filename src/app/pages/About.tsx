@@ -60,9 +60,9 @@ export function About() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-blue-950/20 dark:via-background dark:to-cyan-950/20">
+      <section className="py-20 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
+          <div className="text-backdrop text-center max-w-3xl mx-auto">
             <h1 className="text-4xl lg:text-6xl mb-6">
               About{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
@@ -81,7 +81,7 @@ export function About() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="text-backdrop">
               <h2 className="text-3xl lg:text-4xl mb-6">Our Story</h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
@@ -174,7 +174,7 @@ export function About() {
       {/* Team */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Meet Our Team</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Experienced professionals dedicated to your success.
@@ -209,7 +209,7 @@ export function About() {
 
       {/* CTA Section */}
       <section className="py-20 bg-muted/50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-backdrop">
           <h2 className="text-3xl lg:text-4xl mb-4">Let's Work Together</h2>
           <p className="text-lg text-muted-foreground mb-8">
             Ready to transform your business with AI automation? We're here to help.

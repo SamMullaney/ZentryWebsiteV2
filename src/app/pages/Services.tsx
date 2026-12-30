@@ -128,9 +128,9 @@ export function Services() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-blue-950/20 dark:via-background dark:to-cyan-950/20">
+      <section className="py-20 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
+          <div className="text-backdrop text-center max-w-3xl mx-auto">
             <h1 className="text-4xl lg:text-6xl mb-6">
               AI Automation{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
@@ -153,7 +153,7 @@ export function Services() {
       {/* Services Grid */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Our Services</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Comprehensive AI automation solutions designed to transform your business operations.
@@ -163,7 +163,7 @@ export function Services() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
+                <Card key={index}>
                   <CardHeader>
                     <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mb-4">
                       <Icon className="w-6 h-6 text-white" />
@@ -191,14 +191,14 @@ export function Services() {
       {/* Process Section */}
       <section className="py-20 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Our Process</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               A proven methodology to deliver AI solutions that drive real results.
             </p>
           </div>
           <div className="grid md:grid-cols-4 gap-8">
-            <div className="text-center">
+            <div className="text-backdrop text-center">
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mx-auto mb-4">
                 <span className="text-white text-xl font-bold">1</span>
               </div>
@@ -207,7 +207,7 @@ export function Services() {
                 We analyze your business processes and identify automation opportunities.
               </p>
             </div>
-            <div className="text-center">
+            <div className="text-backdrop text-center">
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mx-auto mb-4">
                 <span className="text-white text-xl font-bold">2</span>
               </div>
@@ -216,7 +216,7 @@ export function Services() {
                 Custom solution architecture tailored to your specific requirements.
               </p>
             </div>
-            <div className="text-center">
+            <div className="text-backdrop text-center">
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mx-auto mb-4">
                 <span className="text-white text-xl font-bold">3</span>
               </div>
@@ -225,7 +225,7 @@ export function Services() {
                 Agile development with regular updates and testing throughout.
               </p>
             </div>
-            <div className="text-center">
+            <div className="text-backdrop text-center">
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mx-auto mb-4">
                 <span className="text-white text-xl font-bold">4</span>
               </div>
@@ -241,7 +241,7 @@ export function Services() {
       {/* Industries Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Industries We Serve</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Tailored AI automation solutions for diverse industries and business models.

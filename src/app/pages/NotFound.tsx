@@ -5,7 +5,7 @@ import { Home, ArrowLeft } from "lucide-react";
 export function NotFound() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] px-4">
-      <div className="text-center max-w-md">
+      <div className="text-backdrop text-center max-w-md">
         <h1 className="text-9xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500 mb-4">
           404
         </h1>

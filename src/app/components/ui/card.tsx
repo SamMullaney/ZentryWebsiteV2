@@ -8,6 +8,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="card"
       className={cn(
         "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border",
+        "transition-[box-shadow,translate] duration-250 hover:shadow-[0_12px_32px_-8px_rgb(65_105_225/0.4)] motion-safe:hover:-translate-y-1",
         className,
       )}
       {...props}

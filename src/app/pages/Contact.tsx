@@ -80,7 +80,7 @@ export function Contact() {
   if (submitted) {
     return (
       <div className="flex flex-col min-h-[80vh] items-center justify-center py-20">
-        <div className="max-w-md mx-auto px-4 text-center">
+        <div className="text-backdrop max-w-md mx-auto px-4 text-center">
           <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-10 h-10 text-green-600 dark:text-green-500" />
           </div>
@@ -97,9 +97,9 @@ export function Contact() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-blue-950/20 dark:via-background dark:to-cyan-950/20">
+      <section className="py-20 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
+          <div className="text-backdrop text-center max-w-3xl mx-auto">
             <h1 className="text-4xl lg:text-6xl mb-6">
               Get in{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
@@ -120,8 +120,9 @@ export function Contact() {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div>
-              <h2 className="text-3xl mb-6">Send us a Message</h2>
-              <Card>
+              <h2 className="text-backdrop w-fit text-3xl mb-6">Send us a Message</h2>
+              {/* No lift: the form should not move while someone is using it */}
+              <Card className="motion-safe:hover:translate-y-0">
                 <CardHeader>
                   <CardTitle>Request a Consultation</CardTitle>
                   <CardDescription>
@@ -239,34 +240,32 @@ export function Contact() {
 
             {/* Contact Information */}
             <div>
-              <h2 className="text-3xl mb-6">Contact Information</h2>
+              <h2 className="text-backdrop w-fit text-3xl mb-6">Contact Information</h2>
               <div className="space-y-6 mb-8">
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon;
                   const content = (
-                    <div className="flex items-start gap-4">
+                    <Card className="flex-row items-start gap-4 p-4">
                       <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <Icon className="w-6 h-6 text-primary" />
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">{info.title}</h3>
-                        <p className="text-muted-foreground">{info.details}</p>
+                        <p className="text-muted-foreground wrap-anywhere">{info.details}</p>
                       </div>
-                    </div>
+                    </Card>
                   );
 
                   return info.link ? (
                     <a
                       key={index}
                       href={info.link}
-                      className="block p-4 rounded-lg border hover:border-primary/50 transition-colors"
+                      className="block rounded-xl"
                     >
                       {content}
                     </a>
                   ) : (
-                    <div key={index} className="p-4 rounded-lg border">
-                      {content}
-                    </div>
+                    <div key={index}>{content}</div>
                   );
                 })}
               </div>
@@ -310,7 +309,7 @@ export function Contact() {
       {/* FAQ Section */}
       <section className="py-20 bg-muted/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl text-center mb-12">Frequently Asked Questions</h2>
+          <h2 className="text-backdrop w-fit mx-auto text-3xl text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-6">
             <Card>
               <CardHeader>

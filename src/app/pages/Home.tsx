@@ -76,10 +76,9 @@ export function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-blue-950/20 dark:via-background dark:to-cyan-950/20" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="text-backdrop">
               <Badge className="mb-4" variant="secondary">
                 <Zap className="w-3 h-3 mr-1" />
                 AI Automation Experts
@@ -114,7 +113,7 @@ export function Home() {
                 />
               </div>
               <div className="absolute -bottom-4 -left-4 w-72 h-72 bg-blue-500/30 rounded-full blur-3xl -z-10" />
-              <div className="absolute -top-4 -right-4 w-72 h-72 bg-cyan-500/30 rounded-full blur-3xl -z-10" />
+              <div className="absolute -top-4 -right-4 w-72 h-72 bg-blue-500/30 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
@@ -123,7 +122,7 @@ export function Home() {
       {/* Features Grid */}
       <section className="py-20 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Why Choose Zentry Technologies?</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               We combine cutting-edge AI technology with deep business expertise to deliver 
@@ -134,7 +133,7 @@ export function Home() {
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <Card key={index} className="border-2 hover:border-primary/50 transition-all">
+                <Card key={index} className="border-2">
                   <CardHeader className="pb-6">
                     <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                       <Icon className="w-6 h-6 text-primary" />
@@ -152,7 +151,7 @@ export function Home() {
       {/* Use Cases */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Popular Use Cases</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               See how businesses like yours are leveraging AI automation to transform their operations.
@@ -209,7 +208,7 @@ export function Home() {
 
       {/* CTA Section */}
       <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-backdrop">
           <h2 className="text-3xl lg:text-4xl mb-4">Ready to Transform Your Business?</h2>
           <p className="text-lg text-muted-foreground mb-8">
             Let's discuss how AI automation can help you achieve your business goals.
