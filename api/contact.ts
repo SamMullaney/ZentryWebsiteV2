@@ -4,6 +4,9 @@ declare const process: { env: Record<string, string | undefined> };
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = (value: unknown) => String(value).replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req: any, res: any) {
@@ -36,7 +39,7 @@ export default async function handler(req: any, res: any) {
     service && ['Service interest', service],
   ]
     .filter(Boolean)
-    .map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;">${label}</td><td>${value}</td></tr>`)
+    .map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;">${label}</td><td>${escapeHtml(value)}</td></tr>`)
     .join('');
 
   const { error: resendError } = await resend.emails.send({
@@ -48,7 +51,7 @@ export default async function handler(req: any, res: any) {
       <h2 style="margin-bottom:16px;">New contact form submission</h2>
       <table style="border-collapse:collapse;margin-bottom:24px;">${rows}</table>
       <h3 style="margin-bottom:8px;">Message</h3>
-      <p style="white-space:pre-wrap;">${message.trim()}</p>
+      <p style="white-space:pre-wrap;">${escapeHtml(message.trim())}</p>
     `,
   });
 

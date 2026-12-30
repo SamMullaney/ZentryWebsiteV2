@@ -95,7 +95,7 @@ export function About() {
               <h2 className="text-3xl lg:text-4xl mb-6">Our Story</h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Founded in 2020, Zentry Technologies was born from a simple observation: while large 
+                  Founded in 2024, Zentry Technologies was born from a simple observation: while large 
                   enterprises had access to sophisticated AI automation, small and medium-sized businesses 
                   were left behind.
                 </p>
