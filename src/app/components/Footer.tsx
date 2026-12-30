@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Mail, Linkedin, Twitter } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 
 export function Footer() {
   return (
@@ -81,7 +81,7 @@ export function Footer() {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; 2025 Zentry Technologies. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Zentry Technologies. All rights reserved.</p>
         </div>
       </div>
     </footer>

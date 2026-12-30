@@ -37,12 +37,12 @@ export function Home() {
     {
       icon: Shield,
       title: "Secure & Reliable",
-      description: "Enterprise-grade security with 99.9% uptime guarantee."
+      description: "Built with security and reliability in mind from day one."
     },
     {
       icon: Clock,
       title: "Save Time",
-      description: "Reduce manual tasks by up to 80% and focus on what matters most."
+      description: "Spend less time on repetitive tasks and focus on what matters most."
     },
     {
       icon: DollarSign,
@@ -192,8 +192,8 @@ export function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">Up to 80%</div>
-              <div className="text-blue-100">Reduction in time spent on repetitive administrative tasks</div>
+              <div className="text-4xl lg:text-5xl font-bold mb-2">Less Admin</div>
+              <div className="text-blue-100">Less time spent on repetitive administrative tasks</div>
             </div>
             <div>
               <div className="text-4xl lg:text-5xl font-bold mb-2">24/7</div>

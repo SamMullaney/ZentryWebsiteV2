@@ -7,6 +7,9 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (value: unknown) => String(value).replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
 
+// Keep in sync with the maxLength values in src/app/pages/Contact.tsx.
+const MAX_LENGTHS = { name: 200, email: 254, company: 200, phone: 50, service: 50, message: 5000 };
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req: any, res: any) {
@@ -14,11 +17,19 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, company, phone, service, message, _honeypot } = req.body ?? {};
+  const body = req.body ?? {};
+  const { name, email, company, phone, service, message, _honeypot } = body;
 
   // Bots fill hidden fields; silently discard without revealing the check
   if (_honeypot) {
     return res.status(200).json({ success: true });
+  }
+
+  for (const [field, max] of Object.entries(MAX_LENGTHS)) {
+    const value = body[field];
+    if (value != null && (typeof value !== 'string' || value.length > max)) {
+      return res.status(400).json({ error: `The ${field} field is invalid or too long.` });
+    }
   }
 
   if (!name || typeof name !== 'string' || !name.trim()) {

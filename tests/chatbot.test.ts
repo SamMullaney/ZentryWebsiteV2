@@ -5,11 +5,12 @@ import { POST } from "../api/chatbot/index";
 process.env.OPENAI_API_KEY = "test";
 let sent: any = null;
 let upstreamStatus = 200;
+let upstreamContent: object = { type: "output_text", text: "hi" };
 globalThis.fetch = (async (_url: unknown, init: any) => {
   sent = JSON.parse(init.body);
   const body =
     upstreamStatus === 200
-      ? { object: "response", output: [{ type: "message", content: [{ type: "output_text", text: "hi" }] }] }
+      ? { object: "response", output: [{ type: "message", content: [upstreamContent] }] }
       : { error: { message: "secret upstream detail" } };
   return Response.json(body, { status: upstreamStatus });
 }) as typeof fetch;
@@ -59,4 +60,11 @@ test("upstream error details are not exposed", async () => {
   upstreamStatus = 200;
   assert.equal(res.status, 500);
   assert.doesNotMatch(await res.text(), /secret/);
+});
+
+test("a model refusal does not break the rest of the conversation", async () => {
+  upstreamContent = { type: "refusal", refusal: "no" };
+  const { message } = await (await chat([user("q")])).json();
+  assert.ok(message);
+  assert.equal((await chat([user("q"), { role: "assistant", content: message }, user("hi")])).status, 200);
 });

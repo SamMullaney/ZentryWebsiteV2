@@ -6,9 +6,6 @@ import {
   Target,
   Eye,
   Heart,
-  Users,
-  Award,
-  TrendingUp,
   ArrowRight,
   Lightbulb,
   Handshake,
@@ -39,31 +36,24 @@ export function About() {
     }
   ];
 
-  const stats = [
-    { icon: Users, value: "50+", label: "Happy Clients" },
-    { icon: Award, value: "100+", label: "Projects Completed" },
-    { icon: TrendingUp, value: "80%", label: "Average Time Saved" },
-    { icon: Target, value: "99.9%", label: "System Uptime" }
-  ];
-
   const team = [
     {
       name: "Sam Mullaney",
       role: "Founder & CEO",
       description: "Software Engineer with a passion for building tools that help business automate tasks.",
-      image: "/images/SamMullaneyHeadshot.png"
+      image: "/images/SamMullaneyHeadshot.jpg"
     },
     {
       name: "James Wang",
       role: "Data & Analytics Manager",
       description: "Expertise in data analytics and driven to connect business analytics to real AI solutions.",
-      image: "/images/JamesWangHeadshot.JPEG"
+      image: "/images/JamesWangHeadshot.jpg"
     },
     {
       name: "Max Ponce",
       role: "Head of Client Success",
       description: "Dedicated to ensuring every client achieves their automation goals.",
-      image: "/images/MaxPonceHeadshot.PNG"
+      image: "/images/MaxPonceHeadshot.jpg"
     }
   ];
 
@@ -105,8 +95,7 @@ export function About() {
                   and practical for businesses of all sizes.
                 </p>
                 <p>
-                  Today, we've helped over 50 businesses transform their operations, saving thousands of 
-                  hours and driving significant growth through intelligent automation.
+                  Today, we build custom AI automation that saves small businesses time on repetitive work.
                 </p>
               </div>
             </div>
@@ -157,7 +146,7 @@ export function About() {
 
 
       {/* Values */}
-      <section className="py-20 bg-gradient-to-br from-blue-8 00 via-blue-500 to-cyan-500 text-white">
+      <section className="py-20 bg-gradient-to-br from-blue-800 via-blue-500 to-cyan-500 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Our Values</h2>
@@ -170,11 +159,11 @@ export function About() {
               const Icon = value.icon;
               return (
                 <div key={index} className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-8 h-8 text-primary" />
+                  <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <Icon className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="font-semibold mb-2">{value.title}</h3>
-                  <p className="text-sm text-black">{value.description}</p>
+                  <p className="text-sm text-white">{value.description}</p>
                 </div>
               );
             })}

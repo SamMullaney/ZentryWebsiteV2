@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Outlet, ScrollRestoration } from "react-router";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
 import { ChatBot } from "./ChatBot";
@@ -12,6 +12,7 @@ export function Layout() {
       </main>
       <Footer />
       <ChatBot />
+      <ScrollRestoration />
     </div>
   );
 }

@@ -37,6 +37,7 @@ export function Contact() {
         setSubmitError(data.error ?? `Server error (${res.status}). Please try again.`);
       } else {
         setSubmitted(true);
+        handleChange("message", "");
       }
     } catch {
       setSubmitError('Could not reach the server. Please check your connection and try again.');
@@ -71,7 +72,7 @@ export function Contact() {
     {
       icon: Clock,
       title: "Business Hours",
-      details: "Mon-Fri: 9AM - 6PM PST",
+      details: "Mon-Fri: 9AM - 6PM ET",
       link: null
     }
   ];
@@ -135,6 +136,7 @@ export function Contact() {
                         <Input
                           id="name"
                           required
+                          maxLength={200}
                           value={formData.name}
                           onChange={(e) => handleChange("name", e.target.value)}
                           placeholder="John Doe"
@@ -146,6 +148,7 @@ export function Contact() {
                           id="email"
                           type="email"
                           required
+                          maxLength={254}
                           value={formData.email}
                           onChange={(e) => handleChange("email", e.target.value)}
                           placeholder="john@company.com"
@@ -158,6 +161,7 @@ export function Contact() {
                         <Label htmlFor="company">Company Name</Label>
                         <Input
                           id="company"
+                          maxLength={200}
                           value={formData.company}
                           onChange={(e) => handleChange("company", e.target.value)}
                           placeholder="Your Company"
@@ -168,6 +172,7 @@ export function Contact() {
                         <Input
                           id="phone"
                           type="tel"
+                          maxLength={50}
                           value={formData.phone}
                           onChange={(e) => handleChange("phone", e.target.value)}
                           placeholder="+1 (555) 123-4567"
@@ -201,6 +206,7 @@ export function Contact() {
                       <Textarea
                         id="message"
                         required
+                        maxLength={5000}
                         value={formData.message}
                         onChange={(e) => handleChange("message", e.target.value)}
                         placeholder="Tell us about your project and automation needs..."
@@ -291,7 +297,7 @@ export function Contact() {
                   <div className="flex items-start gap-2">
                     <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-blue-50">
-                      Proven track record with 50+ satisfied clients
+                      Direct access to the team building your solution
                     </p>
                   </div>
                 </CardContent>
