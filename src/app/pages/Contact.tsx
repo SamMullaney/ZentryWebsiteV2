@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
@@ -20,6 +20,15 @@ export function Contact() {
     message: "",
     _honeypot: "",
   });
+
+  const thankYouRef = useRef<HTMLHeadingElement>(null);
+
+  // The thank-you screen is much shorter than the form, so the old scroll position would hide it.
+  useEffect(() => {
+    if (!submitted) return;
+    window.scrollTo(0, 0);
+    thankYouRef.current?.focus({ preventScroll: true });
+  }, [submitted]);
 
   const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -84,7 +93,7 @@ export function Contact() {
           <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-10 h-10 text-green-600 dark:text-green-500" />
           </div>
-          <h2 className="text-3xl mb-4">Thank You!</h2>
+          <h2 ref={thankYouRef} tabIndex={-1} className="text-3xl mb-4 outline-none">Thank You!</h2>
           <p className="text-lg text-muted-foreground mb-8">
             We've received your message and will get back to you within 24 hours.
           </p>

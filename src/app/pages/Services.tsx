@@ -10,7 +10,6 @@ import {
   Database,
   MessageSquare,
   FileSearch,
-  Cog,
   Sparkles,
   ArrowRight,
   Check
@@ -274,18 +273,29 @@ export function Services() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 to-cyan-500 text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Cog className="w-16 h-16 mx-auto mb-6 opacity-90" />
-          <h2 className="text-3xl lg:text-4xl mb-4">Ready to Automate Your Business?</h2>
-          <p className="text-lg text-blue-100 mb-8">
-            Let's build a custom AI solution that transforms your operations and drives growth.
-          </p>
-          <Button size="lg" variant="secondary" asChild>
-            <Link to="/contact">
-              Get Started Today <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
+      <section className="py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative isolate overflow-hidden rounded-3xl border border-white bg-white/80 px-6 py-16 text-center shadow-[0_24px_60px_-20px_rgb(65_105_225/0.4),0_1px_4px_rgb(0_0_0/0.05)]">
+            <div
+              aria-hidden
+              className="absolute -bottom-40 left-1/2 -z-10 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#2d5fff] via-[#f06eaf] to-[#ffaa14] opacity-35 blur-3xl"
+            />
+            <h2 className="text-3xl lg:text-4xl mb-4">
+              Ready to{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+                Automate
+              </span>{" "}
+              Your Business?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
+              Let's build a custom AI solution that transforms your operations and drives growth.
+            </p>
+            <Button size="lg" asChild>
+              <Link to="/contact">
+                Get Started Today <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>
