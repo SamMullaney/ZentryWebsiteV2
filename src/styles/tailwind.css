@@ -18,3 +18,13 @@
     pointer-events: none;
   }
 }
+
+/* Frosted card with a blue, pink and gold glow along the bottom edge.
+   Plain gradients instead of a blur filter, so many cards stay cheap to scroll. */
+@utility card-glow {
+  background:
+    radial-gradient(50% var(--glow-height, 130px) at 12% 100%, rgb(45 95 255 / 0.3), transparent),
+    radial-gradient(50% var(--glow-height, 130px) at 50% 100%, rgb(240 110 175 / 0.32), transparent),
+    radial-gradient(50% var(--glow-height, 130px) at 88% 100%, rgb(255 170 20 / 0.28), transparent),
+    var(--card-base, rgb(255 255 255 / 0.88));
+}

@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
+import { CardCarousel } from "../components/CardCarousel";
 import { WorkflowDemo } from "../components/WorkflowDemo";
 import { 
   Zap, 
@@ -113,8 +114,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="py-20">
+      {/* Features Carousel */}
+      <section className="py-20 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Why Choose Zentry Technologies?</h2>
@@ -123,22 +124,7 @@ export function Home() {
               solutions that truly make a difference.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <Card key={index} className="border-2">
-                  <CardHeader className="pb-6">
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-primary" />
-                    </div>
-                    <CardTitle>{feature.title}</CardTitle>
-                    <CardDescription>{feature.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              );
-            })}
-          </div>
+          <CardCarousel label="Why choose Zentry Technologies" items={features} />
         </div>
       </section>
 

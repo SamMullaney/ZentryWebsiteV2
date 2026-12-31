@@ -89,7 +89,7 @@ export function About() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-2">
+            <Card>
               <CardHeader className="pb-6">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mb-4">
                   <Target className="w-6 h-6 text-white" />
@@ -101,7 +101,7 @@ export function About() {
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card className="border-2">
+            <Card>
               <CardHeader className="pb-6">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mb-4">
                   <Eye className="w-6 h-6 text-white" />

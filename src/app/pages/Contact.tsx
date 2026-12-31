@@ -254,7 +254,7 @@ export function Contact() {
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon;
                   const content = (
-                    <Card className="flex-row items-start gap-4 p-4">
+                    <Card className="flex-row items-start gap-4 p-4 [--glow-height:60px]">
                       <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <Icon className="w-6 h-6 text-primary" />
                       </div>
@@ -279,32 +279,32 @@ export function Contact() {
                 })}
               </div>
 
-              <Card className="bg-gradient-to-br from-blue-600 to-cyan-500 text-white border-0">
+              <Card>
                 <CardHeader>
-                  <CardTitle className="text-white">Why Choose Us?</CardTitle>
+                  <CardTitle>Why Choose Us?</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-blue-50">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#4169e1]" />
+                    <p className="text-sm text-muted-foreground">
                       Free initial consultation to understand your needs
                     </p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-blue-50">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#4169e1]" />
+                    <p className="text-sm text-muted-foreground">
                       Custom solutions tailored to your business
                     </p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-blue-50">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#4169e1]" />
+                    <p className="text-sm text-muted-foreground">
                       Ongoing support and optimization
                     </p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-blue-50">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#4169e1]" />
+                    <p className="text-sm text-muted-foreground">
                       Direct access to the team building your solution
                     </p>
                   </div>
