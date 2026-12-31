@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { WorkflowDemo } from "../components/WorkflowDemo";
 import { 
   Zap, 
   Brain, 
@@ -104,14 +104,8 @@ export function Home() {
                 </Button>
               </div>
             </div>
-            <div className="relative">
-              <div className="aspect-square lg:aspect-auto lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBSSUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc4MjE1NzE1OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                  alt="AI Technology"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="relative min-w-0">
+              <WorkflowDemo />
               <div className="absolute -bottom-4 -left-4 w-72 h-72 bg-blue-500/30 rounded-full blur-3xl -z-10" />
               <div className="absolute -top-4 -right-4 w-72 h-72 bg-blue-500/30 rounded-full blur-3xl -z-10" />
             </div>
@@ -120,7 +114,7 @@ export function Home() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-20 bg-muted/50">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-backdrop w-fit mx-auto text-center mb-16">
             <h2 className="text-3xl lg:text-4xl mb-4">Why Choose Zentry Technologies?</h2>
@@ -182,26 +176,6 @@ export function Home() {
                 </Card>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 to-cyan-500 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">Less Admin</div>
-              <div className="text-blue-100">Less time spent on repetitive administrative tasks</div>
-            </div>
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">24/7</div>
-              <div className="text-blue-100">AI-powered customer engagement</div>
-            </div>
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">100%</div>
-              <div className="text-blue-100">Custom-built for your business</div>
-            </div>
           </div>
         </div>
       </section>

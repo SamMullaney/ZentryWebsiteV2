@@ -151,6 +151,9 @@ export function PinArtBackground() {
       else frame = requestAnimationFrame(loop);
     };
     const resize = () => {
+      // A hidden canvas has no size and cannot be drawn. This runs again once it is shown.
+      cancelAnimationFrame(frame);
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
       const scale = Math.min(window.devicePixelRatio, 2);
       width = canvas.clientWidth;
       height = canvas.clientHeight;

@@ -5,37 +5,10 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import {
   Target,
   Eye,
-  Heart,
-  ArrowRight,
-  Lightbulb,
-  Handshake,
-  Zap
+  ArrowRight
 } from "lucide-react";
 
 export function About() {
-  const values = [
-    {
-      icon: Lightbulb,
-      title: "Innovation First",
-      description: "We stay at the forefront of AI technology to deliver cutting-edge solutions."
-    },
-    {
-      icon: Heart,
-      title: "Client Success",
-      description: "Your success is our success. We're committed to delivering measurable results."
-    },
-    {
-      icon: Handshake,
-      title: "Transparency",
-      description: "Clear communication and honest partnerships built on trust."
-    },
-    {
-      icon: Zap,
-      title: "Efficiency",
-      description: "We optimize every process to deliver maximum value in minimum time."
-    }
-  ];
-
   const team = [
     {
       name: "Sam Mullaney",
@@ -113,7 +86,7 @@ export function About() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-muted/50">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="border-2">
@@ -140,33 +113,6 @@ export function About() {
                 </CardDescription>
               </CardHeader>
             </Card>
-          </div>
-        </div>
-      </section>
-
-
-      {/* Values */}
-      <section className="py-20 bg-gradient-to-br from-blue-800 via-blue-500 to-cyan-500 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl mb-4">Our Values</h2>
-            <p className="text-lg text-white max-w-2xl mx-auto">
-              The principles that guide everything we do.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-8">
-            {values.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <div key={index} className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="font-semibold mb-2">{value.title}</h3>
-                  <p className="text-sm text-white">{value.description}</p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
@@ -208,7 +154,7 @@ export function About() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-muted/50">
+      <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-backdrop">
           <h2 className="text-3xl lg:text-4xl mb-4">Let's Work Together</h2>
           <p className="text-lg text-muted-foreground mb-8">

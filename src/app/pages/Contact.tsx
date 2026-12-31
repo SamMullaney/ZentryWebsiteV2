@@ -307,7 +307,7 @@ export function Contact() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-muted/50">
+      <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-backdrop w-fit mx-auto text-3xl text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-6">

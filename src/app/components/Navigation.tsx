@@ -22,7 +22,7 @@ export function Navigation() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 border-b border-white/70 bg-gradient-to-b from-white/85 to-white/45 shadow-[inset_0_1px_0_white,0_6px_24px_-8px_rgb(65_105_225/0.25)] backdrop-blur-xl backdrop-saturate-150">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -34,12 +34,12 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-3">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`text-sm transition-colors hover:text-primary ${
+                className={`rounded-full px-3 py-1.5 text-sm transition-all hover:scale-105 hover:bg-white/80 hover:text-primary hover:shadow-sm active:scale-95 motion-reduce:transition-colors ${
                   isActive(item.path)
                     ? "text-primary"
                     : "text-muted-foreground"
@@ -70,13 +70,13 @@ export function Navigation() {
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t">
-            <div className="flex flex-col space-y-4">
+            <div className="flex flex-col space-y-2">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm transition-colors hover:text-primary ${
+                  className={`rounded-full px-3 py-1.5 text-sm transition-all hover:scale-105 hover:bg-white/80 hover:text-primary hover:shadow-sm active:scale-95 motion-reduce:transition-colors ${
                     isActive(item.path)
                       ? "text-primary"
                       : "text-muted-foreground"

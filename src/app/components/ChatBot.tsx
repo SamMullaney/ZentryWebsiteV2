@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Send, X } from "lucide-react";
+import { ArrowUp, X } from "lucide-react";
 import { cn } from "./ui/utils";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -38,6 +38,7 @@ export function ChatBot() {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Keep the message list scrolled to the newest message.
   useEffect(() => {
@@ -46,6 +47,8 @@ export function ChatBot() {
 
   async function sendMessage(e: React.FormEvent) {
     e.preventDefault();
+    setIsOpen(true);
+    inputRef.current?.focus();
     const trimmed = input.trim();
     if (!trimmed || isSending) return;
 
@@ -80,110 +83,111 @@ export function ChatBot() {
     }
   }
 
-  return (
-    // `relative` anchors the two `absolute inset-0` layers below.
-    <div
-      className={cn(
-        "fixed bottom-6 left-6 z-50 overflow-hidden",
-        "border bg-card text-card-foreground shadow-lg",
-        "transition-[width,height,border-radius] duration-300 ease-in-out",
-        // EDIT HERE: closed/open size and shape.
-        isOpen ? "w-80 h-[28rem] rounded-2xl" : "w-14 h-14 rounded-full",
-      )}
-    >
-      {/* Launcher button. Stays mounted; fades out fast on open so it
-          disappears before the box has grown much. */}
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-label="Open chat"
-        aria-hidden={isOpen}
-        tabIndex={isOpen ? -1 : 0}
-        className={cn(
-          "absolute inset-0 flex items-center justify-center rounded-full",
-          "bg-gradient-to-br from-blue-600 to-cyan-500 text-white hover:opacity-90",
-          "transition-opacity duration-150 ease-in-out",
-          isOpen ? "opacity-0 pointer-events-none" : "opacity-100",
-        )}
-      >
-        <span className="font-bold text-lg">Z</span>
-      </button>
+  function close() {
+    setIsOpen(false);
+    inputRef.current?.blur();
+  }
 
-      {/* Panel content. Stays mounted; fades in after a delay so it
-          appears once the box is already mostly grown, not while
-          still small and clipped. */}
-      <div
-        aria-hidden={!isOpen}
+  return (
+    <div
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-sm flex-col gap-3 sm:bottom-6"
+      onKeyDown={(e) => e.key === "Escape" && close()}
+    >
+      {/* Only transform and opacity animate, so opening stays smooth. `invisible`
+          also keeps the closed panel out of the tab order and screen readers. */}
+      <section
+        aria-label="Chat"
         className={cn(
-          "absolute inset-0 flex flex-col",
-          "transition-opacity duration-200 ease-in-out",
-          isOpen ? "opacity-100 delay-150" : "opacity-0 delay-0 pointer-events-none",
+          "flex h-[26rem] max-h-[calc(100dvh-10rem)] origin-bottom flex-col overflow-hidden rounded-3xl bg-card text-card-foreground",
+          "shadow-[0_24px_60px_-16px_rgb(65_105_225/0.4),0_2px_8px_rgb(0_0_0/0.06)]",
+          "transition-[transform,translate,scale,opacity,visibility] motion-reduce:transition-none",
+          isOpen
+            ? "pointer-events-auto visible duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+            : "invisible translate-y-12 scale-95 opacity-0 duration-200 ease-in",
         )}
       >
-        <div className="flex items-center justify-between border-b px-4 py-3">
-          <span className="font-medium">Chat</span>
+        <div className="flex items-center gap-3 px-5 py-4">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white">
+            Z
+          </div>
+          <div className="flex-1">
+            <p className="font-semibold leading-tight">Zentry Assistant</p>
+            <p className="text-xs text-muted-foreground">AI answers about our services</p>
+          </div>
           <button
             type="button"
-            onClick={() => setIsOpen(false)}
+            onClick={close}
             aria-label="Close chat"
-            tabIndex={isOpen ? 0 : -1}
-            className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Message list */}
-        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
-          {messages.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              Ask about Zentry's AI automation services.
-            </p>
-          )}
+        <div ref={scrollRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pb-5 pt-1 text-sm">
+          <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-muted px-3.5 py-2.5">
+            Hi! What would you like to automate?
+          </p>
           {messages.map((m, i) => (
             <div
               key={i}
               className={cn(
-                "max-w-[85%] rounded-lg px-3 py-2 text-sm",
-                m.role === "user"
-                  ? "ml-auto bg-primary text-primary-foreground"
-                  : "bg-muted text-foreground",
+                "w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 wrap-anywhere",
+                "animate-in fade-in slide-in-from-bottom-3 duration-300 motion-reduce:animate-none",
+                m.role === "user" ? "ml-auto rounded-br-md bg-[#4169e1] text-white" : "rounded-bl-md bg-muted",
               )}
             >
               {renderMessageContent(m.content)}
             </div>
           ))}
           {isSending && (
-            <div className="max-w-[85%] rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
-              Typing...
+            <div className="flex w-fit gap-1 rounded-2xl rounded-bl-md bg-muted px-4 py-4">
+              <span className="sr-only">Typing...</span>
+              {[0, 150, 300].map((delay) => (
+                <span
+                  key={delay}
+                  style={{ animationDelay: `${delay}ms` }}
+                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground motion-reduce:animate-none"
+                />
+              ))}
             </div>
           )}
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && <p className="text-destructive">{error}</p>}
         </div>
+      </section>
 
-        {/* Input row */}
-        <form onSubmit={sendMessage} className="flex items-center gap-2 border-t p-3">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            maxLength={1000}
-            placeholder="Type a message..."
-            disabled={isSending}
-            tabIndex={isOpen ? 0 : -1}
-            className="flex-1 rounded-md border bg-input-background px-3 py-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          />
-          <button
-            type="submit"
-            disabled={isSending || !input.trim()}
-            aria-label="Send message"
-            tabIndex={isOpen ? 0 : -1}
-            className="rounded-md bg-primary p-2 text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
-          >
-            <Send className="h-4 w-4" />
-          </button>
-        </form>
-      </div>
+      {/* text-base on phones: iOS zooms the page when a smaller input is focused. */}
+      <form
+        onSubmit={sendMessage}
+        className={cn(
+          "pointer-events-auto mx-auto flex w-full items-center gap-2 rounded-full border border-white/80 bg-white/90 py-1 pl-4 pr-1 backdrop-blur-xl",
+          "shadow-[0_6px_20px_-8px_rgb(65_105_225/0.4),0_1px_4px_rgb(0_0_0/0.08)] focus-within:ring-[3px] focus-within:ring-[#4169e1]/30",
+          // Same lift as Card, also while typing.
+          "transition-[box-shadow,translate] duration-250 hover:shadow-[0_16px_36px_-8px_rgb(65_105_225/0.6)] focus-within:shadow-[0_16px_36px_-8px_rgb(65_105_225/0.6)]",
+          "motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1",
+        )}
+      >
+        <input
+          ref={inputRef}
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onFocus={() => setIsOpen(true)}
+          onClick={() => setIsOpen(true)}
+          maxLength={1000}
+          aria-label="Ask Zentry a question"
+          placeholder="Ask Zentry anything..."
+          className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
+        />
+        <button
+          type="submit"
+          disabled={isSending}
+          aria-label="Send message"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white transition-all hover:scale-105 active:scale-95 disabled:opacity-60 motion-reduce:transition-none"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      </form>
     </div>
   );
 }
