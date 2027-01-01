@@ -9,10 +9,10 @@ The marketing site for Zentry Technologies, which builds custom AI automation fo
 ## Highlights
 
 - **AI assistant:** an "Ask Zentry" bar on every page, backed by OpenAI and limited to questions about the company.
-- **Workflow demo:** an animated example of AI handling a new lead, with stories for roofing, salons and real estate.
+- **Workflow demo:** seven animated examples of business automation: texts, voice AI, CRM, inbox, invoices, follow-ups and reports.
 - **Pin art background:** waves of light moving across a field of dots, drawn on a canvas without an animation library.
 - **Contact form:** checked on the server and delivered by email through Resend.
-- **Reduced motion:** visitors who turn animations off get a still background and the finished workflow story.
+- **Reduced motion:** visitors who turn animations off get a still background and finished workflow examples.
 
 ## Tech stack
 

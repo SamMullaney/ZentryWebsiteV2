@@ -28,3 +28,19 @@
     radial-gradient(50% var(--glow-height, 130px) at 88% 100%, rgb(255 170 20 / 0.28), transparent),
     var(--card-base, rgb(255 255 255 / 0.88));
 }
+
+/* Used by the workflow demo: voice bars and the scanning beam. */
+@theme {
+  --animate-voice: voice 0.8s ease-in-out infinite alternate;
+  --animate-scan: scan 1.5s ease-in-out both;
+
+  @keyframes voice {
+    from { transform: scaleY(0.12); }
+    to { transform: scaleY(var(--wave)); }
+  }
+  @keyframes scan {
+    from { top: -2.75rem; }
+    90% { opacity: 1; }
+    to { top: 100%; opacity: 0; }
+  }
+}
